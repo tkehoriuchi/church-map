@@ -1,0 +1,132 @@
+:root {
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+    /* Background colors */
+    --color-bg-page: #faf8f5;
+    --color-bg-surface: #fdfcfa;
+    --color-bg-subtle: #f5f1e8;
+
+    /* Borders */
+    --color-border: #e5dfd3;
+    --color-border-strong: #c9bfae;
+
+    /* Text */
+    --color-text-primary: #1c1917;
+    --color-text-secondary: #57534e;
+    --color-text-muted: #57534e;
+    --color-text-inverse: #fdfcfa;
+    --color-rubric: #6e2126;
+    --color-rubric-deep: #5e1b24;
+    --color-rubric-soft: #f7ebeb;
+
+    /* Primary accent */
+    --color-primary: #1e3a5f; /* DEEP WESTMINSTER NAVY - REFORMED BLUE */
+    --color-primary-hover: #162c49;
+    --color-primary-soft: #e8eef5;
+    --color-primary-ring: rgba(30, 58, 95, 0.18); /* Input focus ring */
+
+    /* Warm accent */
+    --color-accent: #9a7b3e;
+    --color-accent-soft: #f6f0e2; 
+
+    /* Semantic / toast colors */
+    --color-error: #8c2d2d;
+    --color-error-soft: #f9ebeb; /* Error background */
+    --color-success: #2c5e43;
+    --color-info: #1e3a5f;
+}
+
+html,
+body {
+    margin: 0;
+    /* font-family: var(--font-sans); */
+    font-family: var(--font-body), Georgia, serif;
+    font-size: 17px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    background-color: var(--color-bg-page);
+    color: var(--color-text-primary);
+}
+
+h1, h2, h3 {
+    font-family: var(--font-heading), Georgia, serif;
+}
+
+input,
+button,
+select,
+textarea {
+    font-family: inherit;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.65rem 0.875rem;
+    font-size: 1rem;
+    line-height: 1.4;
+    color: var(--color-text-primary);
+    background-color: var(--color-bg-surface);
+    border: 1px solid var(--color-border-strong);
+    border-radius: 0.375rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+input::placeholder {
+    color: var(--color-text-muted);
+    font-style: italic;
+}
+
+input:hover,
+select:hover {
+    border-color: var(--color-primary);
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-ring);
+}
+
+/* Style native number spinners */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+:where(button) {
+    background-color: var(--color-primary);
+    color: var(--color-text-inverse);
+    border: 1px solid var(--color-primary);
+    border-radius: 0.375rem;
+    padding: 0.5rem 1rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+:where(button:hover) {
+    background-color: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
+}
+
+/* Google maps font overrides */
+.gm-style .gm-style-iw-c {
+    font-family: var(--font-body), Georgia, serif;
+}
+
+/* utility classes for quick styling */
+.heading-accent {
+    color: var(--color-rubric);
+    font-style: italic;
+}

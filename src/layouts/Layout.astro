@@ -1,23 +1,34 @@
+---
+import Toast from "@/components/toast/Toast.astro";
+
+import "@/styles/global.css";
+
+import { Font } from "astro:assets";
+---
+
 <!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
+<html lang="en" class="font-serif">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width" />
+        <link rel="icon" type="image/svg+xml" href="/blue-banner-square.png" />
+        <link rel="icon" href="/blue-banner-square.png" />
+        <meta name="generator" content={Astro.generator} />
+        <Font cssVariable="--font-heading" preload />
+        <Font cssVariable="--font-body" preload />
+        <title>Church Finder</title>
+    </head>
+    <body>
+        <slot />
+        <Toast />
+    </body>
 </html>
 
 <style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
+    html,
+    body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+    }
 </style>

@@ -1,0 +1,250 @@
+---
+import { DENOMINATIONS } from "@/lib/churches/denominations";
+---
+
+<div class="search-filter-box" id="church-filter-root">
+    <h2 class="filter-header">Search &amp; Filter Options</h2>
+    <!-- Form for Church filtering -->
+    <form class="filter-form" role="search" aria-label="Filter churches">
+        <!-- 1. Search bar for location -->
+        <div class="field-group">
+            <label for="location">Location</label>
+            <input class="search-bar" type="text" name="location" placeholder="e.g., Colorado Springs, CO"/>
+        </div>
+
+        <!-- 2. Search radius -->
+         <div class="field-group">
+            <label for="radius">Search Radius</label>
+            <div class="input-with-suffix">
+                <input type="number" name="radius" min="0" max="100"value="10">
+                <span class="input-suffix" aria-hidden="true">miles</span>
+            </div>
+         </div>
+
+         <!-- 3. Denomination selection -->
+          <div class="field-group">
+            <fieldset class="denomination-fieldset">
+                <legend>Denominations &amp; Confessional Standards</legend>
+
+                <!-- Preset filters -->
+                 <div class="preset-bar" role="group" aria-label="Confessional presets">
+                    <span class="preset-label">Presets:</span>
+                    <button type="button" class="preset-chip is-active" data-preset="all">All</button>
+                    <button type="button" class="preset-chip" data-preset="naparc">NAPARC</button>
+                    <button type="button" class="preset-chip" data-preset="westminster">Westminster Standards</button>
+                    <button type="button" class="preset-chip" data-preset="threeForms">Thee Forms of Unity</button>
+                    <button type="button" class="preset-chip" data-preset="baptist1689">1689 London Baptist Confession</button>
+                 </div>
+
+                 <!-- chips for denominations -->
+                 <div class="denomination-pool">
+                    {
+                        DENOMINATIONS.map((denom) => (
+                            <label class="denomination-chip" title={denom.fullName}>
+                                <input type="checkbox" name="denominations" data-text={denom.fullName} value={denom.id} checked/>
+                                <span>{denom.label}</span>
+                            </label>
+                        ))
+                    }
+                 </div>
+
+                 <!-- is a "reset filter" button necessary? -->
+                 <!-- <button type="button" class="clear-filter-link">Reset</button> -->
+            </fieldset>
+          </div>
+
+         <div class="submit-buttons">
+            <button class="search-button" value="manual" type="submit">
+                Search Location
+            </button>
+            <button class="location-button" value="geolocation" type="submit" id="location-button">
+                Use My Location
+            </button>
+         </div>
+    </form>
+</div>
+
+<script>
+    import { ChurchFilterComponent } from "./ChurchFilterComponent";
+
+    const root = document.querySelector("#church-filter-root") as HTMLElement;
+    const churchFilterComponent = new ChurchFilterComponent(root);
+
+    churchFilterComponent.init();
+
+
+</script>
+
+<style>
+    .search-filter-box {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .filter-header {
+        display: flex;
+        justify-content: center;
+    }
+
+    .filter-form {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .field-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        margin-bottom: 1.15rem;
+    }
+
+    .field-group label {
+        font-size: 0.925rem;
+        font-weight: 600;
+        color: var(--color-text-primary);
+    }
+
+    .search-bar {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .input-with-suffix {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+    
+    .input-with-suffix input {
+        padding-right: 3.75rem; /* to prevent typed numbers from overlapping "miles" */
+    }
+
+    .input-suffix {
+        position: absolute;
+        right: 0.875rem;
+        font-size: 0.9rem;
+        color: var(--color-text-muted);
+        pointer-events: none;
+    }
+
+    /* Denomination filter section */
+    .denomination-fieldset {
+        border: 1px solid var(--color-border);
+        border-radius: 0.375rem;
+        padding: 0.875rem;
+        margin: 0 0 1.25rem;
+        background-color: var(--color-bg-surface);
+    }
+
+    .denomination-fieldset legend {
+        padding: 0 0.375rem;
+        font-size: 0.925rem;
+        font-weight: 600;
+        color: var(--color-text-primary);
+    }
+
+    .preset-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.375rem;
+        margin-bottom: 0.875rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .preset-label {
+        font-size: 0.8rem;
+        font-style: italic;
+        color: var(--color-text-muted);
+    }
+    
+    .preset-chip {
+        background-color: var(--color-bg-subtle);
+        color: var(--color-text-secondary);
+        border: 1px solid var(--color-border);
+        border-radius: 999px;
+        padding: 0.25rem 0.65rem;
+        font-size: 0.8rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.15s ease;
+    }
+
+    .preset-chip:hover {
+        border-color: var(--color-accent);
+        color: var(--color-accent);
+    }
+
+    .preset-chip.is-active {
+        background-color: var(--color-accent);
+        border-color: var(--color-accent);
+        color: var(--color-text-inverse);
+    }
+
+    .denomination-pool {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+    }
+
+    .denomination-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.3rem 0.7rem;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: var(--color-text-secondary);
+        background-color: var(--color-bg-subtle);
+        border: 1px solid var(--color-border);
+        cursor: pointer;
+        user-select: none;
+        transition: all 0.15s ease;
+    }
+
+    /* hide native checkbox */
+    .denomination-chip input[type="checkbox"] {
+        position: absolute;
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    .denomination-chip:hover {
+        border-color: var(--color-primary);
+        color: var(--color-primary);
+    }
+
+    .denomination-chip:has(input:checked) {
+        background-color: var(--color-primary);
+        border-color: var(--color-primary);
+        color: var(--color-text-inverse);
+    }
+
+        .denomination-chip:has(input:focus-visible) {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+    
+    .submit-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 0.625rem;
+        margin-top: 1.5rem;
+    }
+
+    .search-button {
+        flex: 0 0 auto;
+        background-color: var(--color-primary);
+    }
+
+    .location-button {
+        width: auto;
+        background-color: var(--color-bg-surface);
+        color: var(--color-primary);
+        border: 1px solid var(--color-border-strong);
+    }
+</style>

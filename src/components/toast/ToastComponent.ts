@@ -1,0 +1,49 @@
+import { eventBus } from "@/lib/eventBus";
+import { EventStreamName, ShowToastEvent } from "@/lib/events";
+
+export class ToastComponent {
+    private toastTimeoutId: number | undefined;
+
+    constructor(
+        private toastElement: HTMLElement,
+        private toastMessageElement: HTMLElement,
+        private toastCloseButton: HTMLElement,
+    ) {
+        //
+    }
+
+    public init(): void {
+        // add listener for close button
+        this.toastCloseButton.addEventListener("click", () => this.hide());
+
+        // add listener for toast events
+        eventBus.getEventStream(EventStreamName.SHOW_TOAST).subscribe((event: ShowToastEvent) => {
+            this.showToast(event.payload.message, event.payload.variant, event.payload.durationMs);
+        });
+    }
+
+    public showToast(message: string, variant = "info", durationMs = 5000) {
+        if (!this.toastElement || !this.toastMessageElement) {
+            return;
+        }
+
+        this.toastMessageElement.textContent = message;
+        this.toastElement.setAttribute("data-variant", variant)
+        this.toastElement.classList.add("is-visible");
+        this.toastElement.setAttribute("aria-hidden", "false");
+
+        window.clearTimeout(this.toastTimeoutId);
+        this.toastTimeoutId = window.setTimeout(() => {
+            this.toastElement.classList.remove("is-visible");
+            this.toastElement.setAttribute("aria-hidden", "true");
+        }, durationMs);
+    }
+
+    public hide() {
+        window.clearTimeout(this.toastTimeoutId);
+        if (this.toastElement) {
+            this.toastElement.classList.remove("is-visible");
+            this.toastElement.setAttribute("aria-hidden", "true");
+        }
+    }
+}
