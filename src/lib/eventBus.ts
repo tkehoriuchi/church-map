@@ -13,7 +13,9 @@ export class EventBus {
     }
 
     public getEventStream<K extends EventStreamName>(streamName: K): Observable<EventForStream<K>> {
-        return this.eventBus$.pipe(filter((event): event is EventForStream<K> => event.type === streamName));
+        return this.eventBus$.pipe(
+            filter((event): event is EventForStream<K> => event.type === streamName),
+        );
     }
 }
 

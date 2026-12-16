@@ -2,56 +2,86 @@
 import { DENOMINATIONS } from "@/lib/churches/denominations";
 ---
 
+<script>
+    import { ChurchFilterComponent } from "./ChurchFilterComponent";
+
+    const form = document.querySelector<HTMLFormElement>("form")!; // form is guaranteed to exist
+
+    const churchFilterComponent = new ChurchFilterComponent(form);
+
+    churchFilterComponent.init();
+
+    window.addEventListener("pagehide", () => {
+        churchFilterComponent.destroy();
+    });
+
+    // The below code is for Astro View Transitions
+    // ==============================================
+    // let churchFilterComponent: ChurchFilterComponent | null = null;
+
+    // document.addEventListener("astro:page-load", () => {
+    //     const form = document.querySelector<HTMLFormElement>("form");
+    //     churchFilterComponent = new ChurchFilterComponent(form);
+    //     churchFilterComponent.init();
+    // });
+
+    // document.addEventListener("astro:before-swap", () => {
+    //     churchFilterComponent.destroy();
+    //     churchFilterComponent = null;
+    // });
+</script>
+
 <div class="search-filter-box" id="church-filter-root">
     <h2 class="filter-header">Search &amp; Filter Options</h2>
     <!-- Form for Church filtering -->
     <form class="filter-form" role="search" aria-label="Filter churches">
         <!-- 1. Search bar for location -->
-        <div class="field-group">
+        <div class="field-group" data-field="location">
             <label for="location">Location</label>
-            <input class="search-bar" type="text" name="location" placeholder="e.g., Colorado Springs, CO"/>
+            <input class="search-bar" type="text" name="location" placeholder="e.g., Colorado Springs, CO" aria-describedby="error-location"/>
+            <p id="error-location" class="field-error" role="alert" hidden></p>
         </div>
 
         <!-- 2. Search radius -->
-         <div class="field-group">
+         <div class="field-group" data-field="radius">
             <label for="radius">Search Radius</label>
             <div class="input-with-suffix">
-                <input type="number" name="radius" min="0" max="100"value="10">
+                <input type="number" name="radius" value="10" aria-describedby="error-radius">
                 <span class="input-suffix" aria-hidden="true">miles</span>
             </div>
+            <p id="error-radius" class="field-error" role="alert" hidden></p>
          </div>
 
-         <!-- 3. Denomination selection -->
-          <div class="field-group">
-            <fieldset class="denomination-fieldset">
-                <legend>Denominations &amp; Confessional Standards</legend>
+        <!-- 3. Denomination selection -->
+        <fieldset class="field-group denomination-fieldset" data-field="denominations">
+            <legend>Denominations &amp; Confessional Standards</legend>
 
-                <!-- Preset filters -->
-                 <div class="preset-bar" role="group" aria-label="Confessional presets">
-                    <span class="preset-label">Presets:</span>
-                    <button type="button" class="preset-chip is-active" data-preset="all">All</button>
-                    <button type="button" class="preset-chip" data-preset="naparc">NAPARC</button>
-                    <button type="button" class="preset-chip" data-preset="westminster">Westminster Standards</button>
-                    <button type="button" class="preset-chip" data-preset="threeForms">Thee Forms of Unity</button>
-                    <button type="button" class="preset-chip" data-preset="baptist1689">1689 London Baptist Confession</button>
-                 </div>
+            <!-- Preset filters -->
+            <div class="preset-bar" id="denomination-presets" role="group" aria-label="Confessional presets">
+                <span class="preset-label">Presets:</span>
+                <button type="button" class="preset-chip is-active" data-preset="all">All</button>
+                <button type="button" class="preset-chip" data-preset="naparc">NAPARC</button>
+                <button type="button" class="preset-chip" data-preset="westminster">Westminster Standards</button>
+                <button type="button" class="preset-chip" data-preset="threeForms">Thee Forms of Unity</button>
+                <button type="button" class="preset-chip" data-preset="baptist1689">1689 London Baptist Confession</button>
+            </div>
 
-                 <!-- chips for denominations -->
-                 <div class="denomination-pool">
-                    {
-                        DENOMINATIONS.map((denom) => (
-                            <label class="denomination-chip" title={denom.fullName}>
-                                <input type="checkbox" name="denominations" data-text={denom.fullName} value={denom.id} checked/>
-                                <span>{denom.label}</span>
-                            </label>
-                        ))
-                    }
-                 </div>
-
-                 <!-- is a "reset filter" button necessary? -->
-                 <!-- <button type="button" class="clear-filter-link">Reset</button> -->
-            </fieldset>
-          </div>
+            <!-- chips for denominations -->
+            <div class="denomination-pool" id="denomination-pool" aria-describedby="error-denominations">
+            {
+                DENOMINATIONS.map((denom) => (
+                    <label class="denomination-chip" id={denom.id} title={denom.fullName}>
+                        <input type="checkbox" name="denominations" data-text={denom.fullName} value={denom.id} checked/>
+                        <span>{denom.label}</span>
+                    </label>
+                ))
+            }
+            </div>
+            <p id="error-denominations" class="field-error" role="alert" hidden></p>
+            
+            <!-- is a "reset filter" button necessary? -->
+            <!-- <button type="button" class="clear-filter-link">Reset</button> -->
+        </fieldset>
 
          <div class="submit-buttons">
             <button class="search-button" value="manual" type="submit">
@@ -63,17 +93,6 @@ import { DENOMINATIONS } from "@/lib/churches/denominations";
          </div>
     </form>
 </div>
-
-<script>
-    import { ChurchFilterComponent } from "./ChurchFilterComponent";
-
-    const root = document.querySelector("#church-filter-root") as HTMLElement;
-    const churchFilterComponent = new ChurchFilterComponent(root);
-
-    churchFilterComponent.init();
-
-
-</script>
 
 <style>
     .search-filter-box {
@@ -104,6 +123,34 @@ import { DENOMINATIONS } from "@/lib/churches/denominations";
         font-size: 0.925rem;
         font-weight: 600;
         color: var(--color-text-primary);
+    }
+
+    .field-group.has-error input[type="text"],
+    .field-group.has-error input[type="number"] {
+        border-color: var(--color-error);
+        background-color: var(--color-error-soft);
+    }
+
+    .field-group.has-error input[type="text"]:focus,
+    .field-group.has-error input[type="number"]:focus {
+        border-color: var(--color-error);
+        box-shadow: 0 0 0 3px rgba(140, 45, 45, 0.18);
+    }
+
+    .field-group.has-error > label {
+        color: var(--color-error);
+    }
+
+    .field-error {
+        margin: 0.25rem 0 0;
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: var(--color-error);
+        line-height: 1.3;
+    }
+
+    .field-error[hidden] {
+        display: none;
     }
 
     .search-bar {
@@ -143,6 +190,19 @@ import { DENOMINATIONS } from "@/lib/churches/denominations";
         font-size: 0.925rem;
         font-weight: 600;
         color: var(--color-text-primary);
+    }
+
+    .denomination-fieldset.has-error {
+        border-color: var(--color-error);
+        background-color: var(--color-error-soft);
+    }
+
+    .denomination-fieldset.has-error > legend {
+        color: var(--color-error);
+    }
+
+    .denomination-fieldset .field-error {
+        margin-top: 0.65rem;
     }
 
     .preset-bar {

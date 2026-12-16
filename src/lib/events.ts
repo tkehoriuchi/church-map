@@ -3,6 +3,7 @@ export enum EventStreamName {
     SEARCH_SUBMITTED = "search:submitted",
     USE_LOCATION = "useLocation",
     SHOW_TOAST = "showToast",
+    FILTER_UPDATED = "filterUpdated",
 }
 
 // EVENT TYPES
@@ -19,9 +20,13 @@ export interface UseLocationEventPayload {
 }
 
 export interface ToastPayload {
-    message: string;
-    variant?: ToastVariant;
+    message: string | string[];
+    variant?: "error" | "info" | "success";
     durationMs?: number;
+}
+
+export interface FilterUpdatedPayload {
+    denominations: string[];
 }
 
 // APP EVENTS
@@ -53,7 +58,14 @@ export class ShowToastEvent extends AppEvent {
     }
 }
 
+export class FilterUpdatedEvent extends AppEvent {
+    constructor(public readonly payload: FilterUpdatedPayload) {
+        super(EventStreamName.FILTER_UPDATED);
+    }
+}
+
 // EVENT TYPE
-export type EventType = SearchSubmittedEvent | UseLocationEvent | ShowToastEvent;
+export type EventType =
+    SearchSubmittedEvent | UseLocationEvent | ShowToastEvent | FilterUpdatedEvent;
 
 export type EventForStream<K extends EventStreamName> = Extract<EventType, { type: K }>;
