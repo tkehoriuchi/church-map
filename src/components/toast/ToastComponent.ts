@@ -22,12 +22,31 @@ export class ToastComponent {
         });
     }
 
-    public showToast(message: string, variant = "info", durationMs = 5000) {
+    public showToast(message: string | string[], variant: "error" | "info" | "success" = "info", durationMs = 5000) {
         if (!this.toastElement || !this.toastMessageElement) {
             return;
         }
 
-        this.toastMessageElement.textContent = message;
+        this.toastMessageElement.replaceChildren();
+
+        if (Array.isArray(message)) {
+            if (message.length === 1) {
+                this.toastMessageElement.textContent = message[0];
+            } else {
+                const list = document.createElement("ul");
+                list.className = "toast-list";
+
+                for (const item of message) {
+                    const li = document.createElement("li");
+                    li.textContent = item;
+                    list.appendChild(li);
+                }
+                this.toastMessageElement.appendChild(list);
+            }
+        } else {
+            this.toastMessageElement.textContent = message;
+        }
+
         this.toastElement.setAttribute("data-variant", variant)
         this.toastElement.classList.add("is-visible");
         this.toastElement.setAttribute("aria-hidden", "false");
