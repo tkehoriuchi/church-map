@@ -72,7 +72,9 @@ export class ChurchFilterComponent {
                 debounceTime(this.FILTER_DEBOUNCE), // delay form updates to preserve tokens
                 distinctUntilChanged((prev, curr) => {
                     // prevent submitting duplicate submissions
-                    return prev.length === curr.length && prev.every((id, index) => id === curr[index]);
+                    return (
+                        prev.length === curr.length && prev.every((id, index) => id === curr[index])
+                    );
                 }),
             )
             .subscribe((denominations) => {
@@ -84,8 +86,8 @@ export class ChurchFilterComponent {
                             origin: "array",
                             inclusive: true,
                             path: ["denominations"],
-                            message: "Select at least one denomination."
-                        }
+                            message: "Select at least one denomination.",
+                        },
                     ]);
                     return;
                 }
@@ -208,7 +210,8 @@ export class ChurchFilterComponent {
         const matchedPreset =
             preset ??
             Object.entries(CONFESSIONAL_PRESETS).find(
-                ([, ids]) => ids.length === selected.length && ids.every((id) => selected.includes(id)),
+                ([, ids]) =>
+                    ids.length === selected.length && ids.every((id) => selected.includes(id)),
             )?.[0];
 
         this.form.querySelectorAll<HTMLButtonElement>(".preset-chip").forEach((btn) => {
@@ -245,11 +248,13 @@ export class ChurchFilterComponent {
                 continue;
             }
 
-            const group = this.form.querySelector<HTMLElement>(`.field-group[data-field="${fieldName}"]`);
+            const group = this.form.querySelector<HTMLElement>(
+                `.field-group[data-field="${fieldName}"]`,
+            );
             const caption = this.form.querySelector<HTMLElement>(`#error-${fieldName}`);
-            
+
             group?.classList.add("has-error");
-            
+
             if (caption) {
                 caption.textContent = issue.message;
                 caption.hidden = false;
@@ -277,15 +282,19 @@ export class ChurchFilterComponent {
      * @param fieldName field to clear error from
      */
     private clearFieldError(fieldName: string): void {
-        const group = this.form.querySelector<HTMLElement>(`.field-group[data-field="${fieldName}"]`);
+        const group = this.form.querySelector<HTMLElement>(
+            `.field-group[data-field="${fieldName}"]`,
+        );
         const caption = this.form.querySelector<HTMLElement>(`#error-${fieldName}`);
-        
+
         group?.classList.remove("has-error");
 
         if (fieldName === "denominations") {
             group?.querySelector(".denomination-pool")?.removeAttribute("aria-invalid");
         } else {
-            this.form.querySelector<HTMLInputElement>(`[name="${fieldName}"]`)?.removeAttribute("aria-invalid");
+            this.form
+                .querySelector<HTMLInputElement>(`[name="${fieldName}"]`)
+                ?.removeAttribute("aria-invalid");
         }
 
         if (caption) {

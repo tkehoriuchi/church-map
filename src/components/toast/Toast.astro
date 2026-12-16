@@ -8,7 +8,11 @@
     const toastMessageElement = document.getElementById("toast-message");
     const toastCloseButton = document.getElementById("toast-close");
 
-    const toastComponent = new ToastComponent(toastElement!, toastMessageElement!, toastCloseButton!);
+    const toastComponent = new ToastComponent(
+        toastElement!,
+        toastMessageElement!,
+        toastCloseButton!,
+    );
 
     toastComponent.init();
 </script>
@@ -16,7 +20,9 @@
 <div id="toast" class="toast" data-variant="info" role="alert">
     <span id="toast-message"></span>
     <!-- consider using font awesome or similar to render the "x" button -->
-    <button id="toast-close" class="toast-button" type="button" aria-label="Dismiss">&times;</button>
+    <button id="toast-close" class="toast-button" type="button" aria-label="Dismiss">
+        &times;
+    </button>
 </div>
 
 <style>
@@ -36,7 +42,7 @@
         color: var(--color-text-inverse);
         font-size: 0.875rem;
         font-weight: 500;
-        line-height: 1.4;;
+        line-height: 1.4;
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
 
         opacity: 0;
@@ -63,7 +69,7 @@
         pointer-events: auto;
         transform: translate(-50%, 0);
     }
-    
+
     .toast[hidden] {
         display: none;
     }

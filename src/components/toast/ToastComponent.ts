@@ -22,7 +22,11 @@ export class ToastComponent {
         });
     }
 
-    public showToast(message: string | string[], variant: "error" | "info" | "success" = "info", durationMs = 5000) {
+    public showToast(
+        message: string | string[],
+        variant: "error" | "info" | "success" = "info",
+        durationMs = 5000,
+    ) {
         if (!this.toastElement || !this.toastMessageElement) {
             return;
         }
@@ -47,7 +51,7 @@ export class ToastComponent {
             this.toastMessageElement.textContent = message;
         }
 
-        this.toastElement.setAttribute("data-variant", variant)
+        this.toastElement.setAttribute("data-variant", variant);
         this.toastElement.classList.add("is-visible");
         this.toastElement.setAttribute("aria-hidden", "false");
 
