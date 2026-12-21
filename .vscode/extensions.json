@@ -1,4 +1,12 @@
 {
-    "recommendations": ["astro-build.astro-vscode"],
+    "recommendations": [
+        "astro-build.astro-vscode",
+        "dbaeumer.vscode-eslint",
+        "stylelint.vscode-stylelint",
+        "esbenp.prettier-vscode",
+        "editorconfig.editorconfig",
+        "usernamehw.errorlens",
+        "eamodio.gitlens"
+    ],
     "unwantedRecommendations": []
 }

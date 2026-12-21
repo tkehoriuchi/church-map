@@ -38,59 +38,90 @@ import { DENOMINATIONS } from "@/lib/churches/denominations";
         <!-- 1. Search bar for location -->
         <div class="field-group" data-field="location">
             <label for="location">Location</label>
-            <input class="search-bar" type="text" name="location" placeholder="e.g., Colorado Springs, CO" aria-describedby="error-location"/>
+            <input
+                class="search-bar"
+                type="text"
+                name="location"
+                placeholder="e.g., Colorado Springs, CO"
+                aria-describedby="error-location"
+            />
             <p id="error-location" class="field-error" role="alert" hidden></p>
         </div>
 
         <!-- 2. Search radius -->
-         <div class="field-group" data-field="radius">
+        <div class="field-group" data-field="radius">
             <label for="radius">Search Radius</label>
             <div class="input-with-suffix">
-                <input type="number" name="radius" value="10" aria-describedby="error-radius">
-                <span class="input-suffix" aria-hidden="true">miles</span>
+                <input type="number" name="radius" value="10" aria-describedby="error-radius" />
+                <span class="input-suffix" aria-hidden="true">
+                    miles
+                </span>
             </div>
             <p id="error-radius" class="field-error" role="alert" hidden></p>
-         </div>
+        </div>
 
         <!-- 3. Denomination selection -->
         <fieldset class="field-group denomination-fieldset" data-field="denominations">
             <legend>Denominations &amp; Confessional Standards</legend>
 
             <!-- Preset filters -->
-            <div class="preset-bar" id="denomination-presets" role="group" aria-label="Confessional presets">
+            <div
+                class="preset-bar"
+                id="denomination-presets"
+                role="group"
+                aria-label="Confessional presets"
+            >
                 <span class="preset-label">Presets:</span>
-                <button type="button" class="preset-chip is-active" data-preset="all">All</button>
-                <button type="button" class="preset-chip" data-preset="naparc">NAPARC</button>
-                <button type="button" class="preset-chip" data-preset="westminster">Westminster Standards</button>
-                <button type="button" class="preset-chip" data-preset="threeForms">Thee Forms of Unity</button>
-                <button type="button" class="preset-chip" data-preset="baptist1689">1689 London Baptist Confession</button>
+                <button type="button" class="preset-chip is-active" data-preset="all">
+                    All
+                </button>
+                <button type="button" class="preset-chip" data-preset="naparc">
+                    NAPARC
+                </button>
+                <button type="button" class="preset-chip" data-preset="westminster">
+                    Westminster Standards
+                </button>
+                <button type="button" class="preset-chip" data-preset="threeForms">
+                    Thee Forms of Unity
+                </button>
+                <button type="button" class="preset-chip" data-preset="baptist1689">
+                    1689 London Baptist Confession
+                </button>
             </div>
 
             <!-- chips for denominations -->
-            <div class="denomination-pool" id="denomination-pool" aria-describedby="error-denominations">
-            {
-                DENOMINATIONS.map((denom) => (
+            <div
+                class="denomination-pool"
+                id="denomination-pool"
+                aria-describedby="error-denominations"
+            >
+                {DENOMINATIONS.map((denom) => (
                     <label class="denomination-chip" id={denom.id} title={denom.fullName}>
-                        <input type="checkbox" name="denominations" data-text={denom.fullName} value={denom.id} checked/>
+                        <input
+                            type="checkbox"
+                            name="denominations"
+                            data-text={denom.fullName}
+                            value={denom.id}
+                            checked
+                        />
                         <span>{denom.label}</span>
                     </label>
-                ))
-            }
+                ))}
             </div>
             <p id="error-denominations" class="field-error" role="alert" hidden></p>
-            
+
             <!-- is a "reset filter" button necessary? -->
             <!-- <button type="button" class="clear-filter-link">Reset</button> -->
         </fieldset>
 
-         <div class="submit-buttons">
+        <div class="submit-buttons">
             <button class="search-button" value="manual" type="submit">
                 Search Location
             </button>
             <button class="location-button" value="geolocation" type="submit" id="location-button">
                 Use My Location
             </button>
-         </div>
+        </div>
     </form>
 </div>
 
@@ -134,7 +165,7 @@ import { DENOMINATIONS } from "@/lib/churches/denominations";
     .field-group.has-error input[type="text"]:focus,
     .field-group.has-error input[type="number"]:focus {
         border-color: var(--color-error);
-        box-shadow: 0 0 0 3px rgba(140, 45, 45, 0.18);
+        box-shadow: 0 0 0 3px rgb(140 45 45 / 18%);
     }
 
     .field-group.has-error > label {
@@ -163,7 +194,7 @@ import { DENOMINATIONS } from "@/lib/churches/denominations";
         display: flex;
         align-items: center;
     }
-    
+
     .input-with-suffix input {
         padding-right: 3.75rem; /* to prevent typed numbers from overlapping "miles" */
     }
@@ -219,7 +250,7 @@ import { DENOMINATIONS } from "@/lib/churches/denominations";
         font-style: italic;
         color: var(--color-text-muted);
     }
-    
+
     .preset-chip {
         background-color: var(--color-bg-subtle);
         color: var(--color-text-secondary);
@@ -284,11 +315,11 @@ import { DENOMINATIONS } from "@/lib/churches/denominations";
         color: var(--color-text-inverse);
     }
 
-        .denomination-chip:has(input:focus-visible) {
+    .denomination-chip:has(input:focus-visible) {
         outline: 2px solid var(--color-primary);
         outline-offset: 2px;
     }
-    
+
     .submit-buttons {
         display: flex;
         flex-direction: column;

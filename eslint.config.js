@@ -1,16 +1,16 @@
 import js from "@eslint/js";
 import astro from "eslint-plugin-astro";
-import prettier from "eslint-plugin-prettier";
 import { defineConfig } from "eslint/config";
 import globals from "globals";
 import tseslint from "typescript-eslint";
 
-// parsers
-const tsParser = tseslint.parser;
-const astroParser = astro.parser;
-
 export default defineConfig([
-    // Global config
+    // Ignore patterns
+    {
+        ignores: ["dist/**", ".astro/**", "node_modules/**", "**/*.d.ts", ".github/**"],
+    },
+
+    // Global settings
     {
         languageOptions: {
             globals: {
@@ -18,45 +18,37 @@ export default defineConfig([
                 ...globals.node,
             },
         },
-    },
-
-    // Base configs
-    js.configs.recommended,
-    tseslint.configs.recommended,
-
-    // Prettier config
-    {
-        plugins: {
-            prettier: prettier,
-        },
         rules: {
-            // disable warnings, since prettier should format on save
-            "prettier/prettier": "off",
+            "no-console": ["error", { allow: ["error"] }],
         },
     },
 
-    // astro setup
-    astro.configs.recommended,
+    // JavaScript
     {
-        files: ["**/*.{ts}"],
-        languageOptions: {
-            parser: astroParser,
-            parserOptions: {
-                parser: tsParser,
-                extraFileExtensions: [".astro"],
-                sourceType: "module",
-                ecmaVersion: "latest",
-                project: "./tsconfig.json",
-            },
-        },
+        files: ["**/*.{js,mjs,cjs}"],
+        extends: [js.configs.recommended],
+    },
+
+    // TypeScript
+    {
+        files: ["**/*.ts"],
+        extends: [js.configs.recommended, tseslint.configs.recommended],
         rules: {
             "no-undef": "off",
             "@typescript-eslint/no-explicit-any": "off",
         },
     },
 
-    // Ignore patterns
+    // Astro
+    ...astro.configs.recommended,
+
+    // TypeScript support inside Astro components
     {
-        ignores: ["dist/**", "**/*.d.ts", ".github"],
+        files: ["**/*.astro"],
+        languageOptions: {
+            parserOptions: {
+                parser: tseslint.parser,
+            },
+        },
     },
 ]);

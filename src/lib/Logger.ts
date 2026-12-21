@@ -1,3 +1,5 @@
+/* eslint-disable no-console */
+
 export type LogCategory = "component" | "controller" | "service" | "store" | "util";
 
 const CATEGORY_COLORS: Record<LogCategory, string> = {
