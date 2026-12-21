@@ -6,7 +6,9 @@ import ChurchFilter from "@/components/search/ChurchFilter.astro";
 <div class="app-shell">
     <header class="site-header">
         <div class="header-inner">
-            <h1 class="site-title">Find a <span class="heading-accent">Confessional Church</span>.</h1>
+            <h1 class="site-title">
+                Find a <span class="heading-accent">Confessional Church</span>.
+            </h1>
         </div>
     </header>
     <div class="widget-container">
@@ -29,7 +31,7 @@ import ChurchFilter from "@/components/search/ChurchFilter.astro";
     }
 
     .site-header {
-        background-color:var(--color-bg-surface);
+        background-color: var(--color-bg-surface);
         border-top: 3px solid var(--color-primary);
         border-bottom: 1px solid var(--color-border);
         padding: 1.25rem 2rem;
@@ -57,44 +59,28 @@ import ChurchFilter from "@/components/search/ChurchFilter.astro";
         color: var(--color-text-secondary);
         font-style: italic;
     }
-    
+
     .widget-container {
         display: grid;
         grid-template-columns: 400px 1fr;
         flex: 1;
         min-height: 0;
-        /* height: calc(100vh - 64px); */
-        /* display: flex;
-        flex: 1;
-        height: 600px;
-        min-height: 0;
-        padding: 10px;
-        border: 3px solid black;
-        border-radius: 3px; */
     }
 
     .filter-container {
         background-color: var(--color-bg-page);
-        border-right: 1px solid var (--color-border);
+        border-right: 1px solid var(--color-border);
         padding: 1.75rem 2rem;
         overflow-y: auto;
-        /* flex: 1;
-        margin-right: 20px;
-        padding: 5px;
-        border: 3px solid blue;
-        border-radius: 3px; */
     }
 
     .map-container {
         position: relative;
         width: 100%;
         height: 100%;
-        /* flex: 0 0 65%;
-        height: 100%;
-        min-width: 0; */
     }
 
-    @media (max-width: 860px) {
+    @media (width <= 860px) {
         .widget-container {
             grid-template-columns: 1fr;
             height: auto;
