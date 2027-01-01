@@ -1,3 +1,5 @@
+import type { DenominationId } from "@/constants/denominations";
+
 // EVENT ENUM
 export enum EventStreamName {
     SEARCH_SUBMITTED = "search:submitted",
@@ -11,7 +13,7 @@ export type ToastVariant = "error" | "info" | "success";
 
 // EVENT PAYLOAD INTERFACES
 export interface SearchEventPayload {
-    location?: string;
+    location: string;
     radius?: number;
 }
 
@@ -26,39 +28,39 @@ export interface ToastPayload {
 }
 
 export interface FilterUpdatedPayload {
-    denominations: string[];
+    denominations: DenominationId[];
 }
 
 // APP EVENTS
 /** Generic app event to be extended by consumers. */
-export class AppEvent {
-    constructor(public type: string) {
+export class AppEvent<T extends EventStreamName = EventStreamName> {
+    constructor(public readonly type: T) {
         this.type = type;
     }
 }
 
 /** Event emitted when user submits a search for a location. */
-export class SearchSubmittedEvent extends AppEvent {
+export class SearchSubmittedEvent extends AppEvent<EventStreamName.SEARCH_SUBMITTED> {
     constructor(public readonly payload: SearchEventPayload) {
         super(EventStreamName.SEARCH_SUBMITTED);
     }
 }
 
 /** Event emitted when user requests to use location on the map. */
-export class UseLocationEvent extends AppEvent {
+export class UseLocationEvent extends AppEvent<EventStreamName.USE_LOCATION> {
     constructor(public readonly payload: UseLocationEventPayload) {
         super(EventStreamName.USE_LOCATION);
     }
 }
 
 /** Event emitted when a toast notification needs to display a message. */
-export class ShowToastEvent extends AppEvent {
+export class ShowToastEvent extends AppEvent<EventStreamName.SHOW_TOAST> {
     constructor(public readonly payload: ToastPayload) {
         super(EventStreamName.SHOW_TOAST);
     }
 }
 
-export class FilterUpdatedEvent extends AppEvent {
+export class FilterUpdatedEvent extends AppEvent<EventStreamName.FILTER_UPDATED> {
     constructor(public readonly payload: FilterUpdatedPayload) {
         super(EventStreamName.FILTER_UPDATED);
     }

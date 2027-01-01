@@ -1,6 +1,6 @@
 import { z } from "astro/zod";
 
-import { Denomination } from "@/lib/churches/denominations";
+import { Denomination } from "@/constants/denominations";
 
 const baseFilterSchema = z.object({
     radius: z.coerce

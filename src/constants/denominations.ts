@@ -1,16 +1,16 @@
 export type Confession =
     "Westminster" | "Three Forms of Unity" | "1689 London Baptist" | "Anglican" | "Book of Concord";
 
-export interface DenominationOption {
-    id: string;
-    label: string;
-    fullName: string;
-    confession: Confession | Confession[]; // some denominations allow multiple confessional traditions
-    isNaparc?: boolean;
+export interface DenominationMeta {
+    readonly id: string;
+    readonly label: string;
+    readonly fullName: string;
+    readonly confession: Confession | readonly Confession[]; // some denominations allow multiple confessional traditions
+    readonly isNaparc: boolean;
 }
 
 // we may want to consider grabbing this data from a .csv file as this could quickly become a large list
-export const DENOMINATIONS: DenominationOption[] = [
+export const DENOMINATIONS = [
     {
         id: "RPCNA",
         label: "RPCNA",
@@ -107,37 +107,40 @@ export const DENOMINATIONS: DenominationOption[] = [
         label: "CREC",
         fullName: "Communion of Reformed Evangelical Churches",
         confession: "Westminster",
+        isNaparc: false,
     },
     {
         id: "1689",
         label: "1689 / Reformed Baptist",
         fullName: "1689 London Baptist Confession",
         confession: "1689 London Baptist",
+        isNaparc: false,
     },
-];
+] as const satisfies readonly DenominationMeta[];
 
 // "RPCNA" | "PCA" | "OPC" | ... | "1689"
 export type DenominationId = (typeof DENOMINATIONS)[number]["id"];
 
 // enum-like object derived from DENOMINATIONS
-export const Denomination = DENOMINATIONS.map((denom) => denom.id) as [
-    DenominationId,
-    ...DenominationId[],
-];
+export const Denomination = Object.fromEntries(DENOMINATIONS.map((d) => [d.id, d.id])) as {
+    readonly [K in DenominationId]: K;
+};
 
-export const CONFESSIONAL_PRESETS: Record<string, string[]> = {
+export const CONFESSIONAL_PRESETS: Record<string, DenominationId[]> = {
     all: DENOMINATIONS.map((d) => d.id),
     naparc: DENOMINATIONS.filter((d) => d.isNaparc).map((d) => d.id),
-    westminster: DENOMINATIONS.filter(
-        (d) => d.confession === "Westminster" || d.confession.includes("Westminster"),
-    ).map((d) => d.id),
-    threeForms: DENOMINATIONS.filter(
-        (d) =>
-            d.confession === "Three Forms of Unity" ||
-            d.confession.includes("Three Forms of Unity"),
-    ).map((d) => d.id),
-    baptist1689: DENOMINATIONS.filter(
-        (d) =>
-            d.confession === "1689 London Baptist" || d.confession.includes("1689 London Baptist"),
-    ).map((d) => d.id),
+    westminster: DENOMINATIONS.filter((d) => hasConfession(d, "Westminster")).map((d) => d.id),
+    threeForms: DENOMINATIONS.filter((d) => hasConfession(d, "Three Forms of Unity")).map(
+        (d) => d.id,
+    ),
+    baptist1689: DENOMINATIONS.filter((d) => hasConfession(d, "1689 London Baptist")).map(
+        (d) => d.id,
+    ),
 };
+
+// helper function to filter presets by confession
+function hasConfession(denom: DenominationMeta, target: Confession): boolean {
+    return Array.isArray(denom.confession)
+        ? denom.confession.includes(target)
+        : denom.confession === target;
+}
