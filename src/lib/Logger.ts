@@ -29,28 +29,28 @@ export class Logger {
         this.badgeStyle = `background: ${bg}; color: #fff; font-weight: 600; padding: 2px 6px; border-radius: 4px;`;
     }
 
-    private formatArgs(message: string, data: unknown[]): unknown[] {
+    private formatArgs(...message: any[]): unknown[] {
         if (this.isBrowser) {
-            return [`%c${this.scope}%c ${message}`, this.badgeStyle, "color: inherit;", ...data];
+            return [`%c${this.scope}%c `, this.badgeStyle, "color: inherit;", ...message];
         }
-        return [`[${this.scope}] ${message}`, ...data];
+        return [`[${this.scope}] ${message}`];
     }
 
-    public debug(message: string, ...data: unknown[]): void {
+    public debug(...message: any[]): void {
         if (this.isDev) {
-            console.debug(...this.formatArgs(message, data));
+            console.debug(...this.formatArgs(...message));
         }
     }
 
-    public info(message: string, ...data: unknown[]): void {
-        console.log(...this.formatArgs(message, data));
+    public info(...message: any[]): void {
+        console.log(...this.formatArgs(...message));
     }
 
-    public warn(message: string, ...data: unknown[]): void {
-        console.warn(...this.formatArgs(message, data));
+    public warn(...message: any[]): void {
+        console.warn(...this.formatArgs(...message));
     }
 
-    public error(message: string, ...data: unknown[]): void {
-        console.error(...this.formatArgs(message, data));
+    public error(...message: any[]): void {
+        console.error(...this.formatArgs(...message));
     }
 }

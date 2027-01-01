@@ -2,11 +2,11 @@ import type { z } from "astro/zod";
 import { debounceTime, distinctUntilChanged, Subject, Subscription } from "rxjs";
 
 import { geolocationSearchSchema, manualSearchSchema } from "@/components/search/searchSchema";
-import { CONFESSIONAL_PRESETS, type DenominationId } from "@/lib/churches/denominations";
+import { toast } from "@/components/toast/toast";
+import { CONFESSIONAL_PRESETS, type DenominationId } from "@/constants/denominations";
 import { eventBus } from "@/lib/eventBus";
 import { FilterUpdatedEvent, SearchSubmittedEvent, UseLocationEvent } from "@/lib/events";
 import { Logger } from "@/lib/Logger";
-import { toast } from "@/lib/toast";
 
 export interface ChurchFilterFormData {
     location: string;
@@ -169,7 +169,7 @@ export class ChurchFilterComponent {
             for (let i = 0; i < children.length; i++) {
                 const node = children[i];
 
-                const id = node.getAttribute("id")!;
+                const id = node.getAttribute("id") as DenominationId;
                 const input = node.children[0] as HTMLInputElement;
 
                 if (denominations.includes(id)) {
